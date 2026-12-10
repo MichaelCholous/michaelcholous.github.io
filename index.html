@@ -1,0 +1,2110 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Michaël Cholous - Portfolio | BTS SIO SLAM</title>
+
+<meta name="description" content="Portfolio étudiant en BTS SIO SLAM. Découvrez mes compétences en développement informatique, mes projets et mon parcours.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #38bdf8;
+    --dark: #080f1e;
+    --card: #111d31;
+    --text: #a9bad0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--dark);
+    color: #e5edf8;
+    line-height: 1.7;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background: rgba(8,15,30,.97);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid #1e3450;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 70px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background:
+    linear-gradient(rgba(8,15,30,.75),rgba(8,15,30,.9)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600")
+    center/cover no-repeat;
+}
+
+.hero .tag {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.2;
+}
+
+.hero h1 span,
+.section-title span {
+    color: var(--blue);
+}
+
+.hero h2 {
+    margin-top: 10px;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--text);
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--blue);
+    color: #08111e;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: var(--text);
+    margin-bottom: 35px;
+}
+
+.about-content {
+    background: var(--card);
+    border: 1px solid #20354d;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.about-content p {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #20354d;
+    border-radius: 12px;
+    padding: 20px;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--text);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.tag-tech {
+    display: inline-block;
+    margin: 12px 5px 0 0;
+    padding: 4px 10px;
+    background: #17314b;
+    color: var(--blue);
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--blue);
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+/* PARCOURS : deux frises chronologiques verticales */
+.parcours-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: start;
+}
+.parcours-column {
+    background: var(--card);
+    border: 1px solid #20354d;
+    border-radius: 12px;
+    padding: 25px;
+}
+.parcours-heading {
+    color: var(--blue);
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+.timeline {
+    position: relative;
+    border-left: 2px solid var(--blue);
+    margin-left: 8px;
+    padding-left: 25px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 0 0 5px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    background: var(--dark);
+    border: 3px solid var(--blue);
+    border-radius: 50%;
+}
+.timeline-item h3 {
+    color: var(--blue);
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+.timeline-item p { color: var(--text); }
+.timeline-date {
+    display: inline-block;
+    color: #8299b5;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+@media(max-width: 700px) {
+    .parcours-grid { grid-template-columns: 1fr; }
+}
+
+.veille-image {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact {
+    text-align: center;
+    background: #0c192b;
+}
+
+.contact p {
+    color: var(--text);
+    margin: 12px 0 25px;
+}
+
+#mentions-legales h3 {
+    color: var(--blue);
+    margin: 25px 0 10px;
+}
+
+#mentions-legales p {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--text);
+    border-top: 1px solid #20354d;
+}
+
+footer a {
+    color: var(--blue);
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+@media(max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 100px 6%;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+/* CERTIFICATIONS */
+
+#certifications {
+    background: #0a1425;
+}
+
+.certification-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+}
+
+.certification-icon {
+    width: 65px;
+    height: 65px;
+    background: #17314b;
+    color: #38bdf8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.certification-card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.certification-card p {
+    color: #a9bad0;
+}
+
+.certification-date {
+    color: #a9bad0;
+    font-size: 13px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.certification-status {
+    display: inline-block;
+    background: #17314b;
+    color: #38bdf8;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.certification-link {
+    display: inline-block;
+    color: #38bdf8;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.certification-link:hover {
+    color: white;
+}
+.project-category {
+    margin-top: 45px;
+}
+
+.project-category:first-of-type {
+    margin-top: 25px;
+}
+
+.project-category-title {
+    font-size: 24px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    padding-left: 15px;
+    border-left: 4px solid #38bdf8;
+}
+
+.project-category-description {
+    color: #a9bad0;
+    margin-bottom: 25px;
+}
+
+.project-type {
+    display: inline-block;
+    background: #17314b;
+    color: #38bdf8;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+    <div class="logo">&lt;Portfolio /&gt;</div>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+		<a href="#certifications">Certifications</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#veille">Veille</a>
+        <a href="#contact">Contact</a>
+        <a href="#mentions-legales">Mentions légales</a>
+    </nav>
+</header>
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+
+    <p class="tag">Michaël Cholous</p>
+
+    <h1>Bienvenue sur mon <span>portfolio</span></h1>
+
+    <h2>Développement informatique et programmation.</h2>
+
+    <p>
+        Étudiant en BTS Services Informatiques aux Organisations,
+        option Solutions Logicielles et Applications Métiers,
+        je développe mes compétences dans la programmation,
+        le développement web et la conception d'applications.
+    </p>
+
+    <a href="#projets" class="btn">Découvrir mes projets</a>
+
+</section>
+
+<!-- PRESENTATION -->
+
+<section id="apropos">
+
+    <h2 class="section-title">À propos <span>de moi</span></h2>
+
+
+    <div class="about-content">
+
+<p>Étudiant en BTS SIO,
+ option SLAM, je m'intéresse 
+ particulièrement au développement
+  d'applications et à la création
+   de solutions informatiques.</p>
+
+<p>Au cours de ma formation, 
+    j'apprends à comprendre les besoins,
+     à concevoir et développer des applications, 
+     à travailler avec des bases de données et à 
+     réaliser des tests pour vérifier leur bon
+      fonctionnement.</p>
+
+<p>
+    Je découvre également d'autres
+     aspects du métier, comme le support
+      informatique, la gestion du matériel,
+       la cybersécurité et la veille technologique.</p>
+<p>
+Sur ce portfolio,
+ vous trouverez différents projets
+  que j'ai réalisés pendant ma formation,
+   en stage et en alternance. Ils permettent
+    de découvrir mon travail, les compétences 
+    que j'ai acquises et ma progression dans le 
+    domaine de l'informatique.</p>
+    </div>
+
+</section>
+
+<!-- COMPETENCES -->
+
+<section id="competences">
+
+    <h2 class="section-title">Mes <span>compétences</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+            alt="Poste de développement informatique">
+
+            <h3>Développement Web</h3>
+
+            <p>
+                Création de sites web structurés, interactifs
+                et adaptés aux différents écrans.
+            </p>
+
+            <span class="tag-tech">HTML</span>
+            <span class="tag-tech">CSS</span>
+            <span class="tag-tech">JavaScript</span>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
+            alt="Programmation informatique">
+
+            <h3>Programmation</h3>
+
+            <p>
+                Développement d'applications et création
+                de fonctionnalités répondant à des besoins précis.
+            </p>
+
+            <span class="tag-tech">PHP</span>
+            <span class="tag-tech">Python</span>
+            <span class="tag-tech">C#</span>
+            <span class="tag-tech">C++</span>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://www.okoone.com/wp-content/uploads/2024/07/Product-Design-184.jpg"
+            alt="Technologie des bases de données">
+
+            <h3>Bases de données</h3>
+
+            <p>
+                Organisation, stockage et exploitation
+                des informations dans des bases de données.
+            </p>
+
+            <span class="tag-tech">SQL</span>
+            <span class="tag-tech">MySQL</span>
+            <span class="tag-tech">Merise</span>
+            <span class="tag-tech">Looping</span>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800"
+            alt="Cybersécurité et informatique">
+
+            <h3>Outils informatiques</h3>
+
+            <p>
+                Utilisation d'environnements de développement,
+                de gestion de versions et de collaboration.
+            </p>
+
+            <span class="tag-tech">Git</span>
+            <span class="tag-tech">GitHub</span>
+            <span class="tag-tech">VS Code</span>
+
+        </div>
+
+         <div class="card">
+
+            <img src="https://www.genetec.com/binaries/content/gallery/illustrationstock_cyberthreats-recolored_adobestock_422696329.jpg/illustrationstock_cyberthreats-recolored_adobestock_422696329.jpg/genetecweb%3Asmall"
+            alt="Programmation informatique">
+
+            <h3>Cybersécurité</h3>
+
+            <p>
+                Etudes approfondies de la sécurité
+                informatique visant à prévenir 
+                les cyberattaques internes et externes.
+            </p>
+
+            <span class="tag-tech">Faille de sécurité</span>
+            <span class="tag-tech">Cybermalveillance</span>
+            <span class="tag-tech">Sécurité informatique</span>
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJETS -->
+
+
+<!-- PROJETS -->
+
+<section id="projets">
+
+    <h2 class="section-title">Mes <span>projets</span></h2>
+
+    
+
+    <!-- PROJETS SCOLAIRES -->
+
+    <div class="project-category">
+
+        <h3 class="project-category-title">
+            🎓 Projets scolaires
+        </h3>
+
+        <p class="project-category-description">
+            Projets réalisés dans le cadre de ma formation BTS SIO SLAM.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <video width="500" src="ASG.mp4" controls width="640">
+  Développement d'un site web (votre navigateur ne supporte pas la lecture de vidéos).</video>
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Site web des Assurances Saint-Gabriel</h3>
+
+                <p>
+                    Conception d'un site web permettant de présenter
+                    des informations de manière claire et intuitive.
+                    Réalisé principalement grâce au langage HTML et Javascript.
+                </p>
+
+                <span class="tag-tech">HTML</span>
+                <span class="tag-tech">JavaScript</span>
+
+                <!-- Ajouter un lien si disponible -->
+                <!--
+                <a href="#" class="project-link">
+                    Voir le projet →
+                </a>
+                -->
+
+            </div>
+
+            <div class="card">
+
+                <video width="400" src="C++.mp4" controls width="640">
+  Développement d'un site web (votre navigateur ne supporte pas la lecture de vidéos).</video>
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Développement C++</h3>
+
+                <p>
+                    Développement d'une application permettant
+                    de choisir le type d'essence souhaité, ainsi que le prix et la quantité disponible.
+                </p>
+
+                <span class="tag-tech">C++</span>
+
+            </div>
+
+              <div class="card">
+
+               
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN5hEP2Tc-SwFu8IwF8buAwzDfug1WINHL0WBcLkI0_RjlyRgPY2fXMjZ2&s=10"
+              
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Langage de modélisation - Looping</h3>
+
+                <p>
+                    TP ayant servi d'introduction à 
+                    l'utilisation de Looping afin de modéliser
+                    des données.
+                </p>
+                 <span class="tag-tech">Looping</span>
+                 <span class="tag-tech">Cardinalité</span>
+<br><br>
+                 <a href="png2.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+
+                 </div>
+                  <div class="card">
+
+               <video width="500" src="csharpv.mp4" controls width="640">
+  Développement d'un site web (votre navigateur ne supporte pas la lecture de vidéos).</video>
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Développement C#</h3>
+
+                <p>
+                    Code C# permettant a un utilisateur de créer un ou 
+                    plusieurs produits en indiquant son libellé,
+                    son prix et sa quantité disponible.
+                </p>
+                 <span class="tag-tech">C#</span>
+               
+                
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://www.malwarebytes.com/wp-content/uploads/sites/2/2024/05/phishing.webp?w=1024">
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Sensibilisation au phishing</h3>
+
+                <p>
+                    Présentation ayant pour objectif 
+                    de montrer aux étudiants et aux employés
+                     comment prévenir le phishing à l'aide d'un exemple détaillé.
+                </p>
+
+                <span class="tag-tech">Cybersécurité</span>
+     <br><br>           
+  <a href="phitp.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+            </div>
+
+              <div class="card">
+
+              
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm9eSqmep84Dmq5170yDoi_CdOGuxrL916FiaTJz0Vl1FGETaXLBbletY&s=10">
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Sensibilisation à la sécurité informatique</h3>
+
+                <p>
+                    Présentation ayant pour objectif 
+                    de montrer aux étudiants et aux employés
+                     comment prévenir le phishing ainsi que de la bonne utilisation du matériel informatique en entreprise.
+                </p>
+
+                <span class="tag-tech">Cybersécurité</span>
+                 <br><br>  
+                 <a href="secure.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+
+            </div>
+
+              <div class="card">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShfQ_X4N0dNF6bhc0_OQVDniUpENyc3h37intBLhuJ47Xdw8-gO944x_2g&s=10">
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Guide de sécurité OWASP Top 10 2025</h3>
+
+                <p>
+                    Guide permettant aux étudiants ainsi qu'aux employés
+                    informatiques de comprendre chacune des 10 failles d'OWASP,
+                    indispensable à la cybersécurité.
+                </p>
+                 <span class="tag-tech">Cybersécurité</span>
+                <br><br>  
+                  <a href="owasp.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+
+            </div>
+
+              <div class="card">
+
+                <img src="https://consultis-environnement.com/wp-content/uploads/2025/04/Design-sans-titre-13-1-1024x492.png" />
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Projet EcoInfo Green</h3>
+
+                <p>
+                    EcoInfoGreen est un projet 
+                    de conception et de gestion
+                     d’un site web écoresponsable permettant 
+                     aux familles d’évaluer l’impact environnemental 
+                     de leurs usages numériques grâce à un questionnaire 
+                     et un calculateur d’empreinte carbone, tout en leur
+                      proposant des conseils personnalisés 
+                    pour adopter des pratiques numériques plus durables.
+                </p>
+                 <span class="tag-tech">Organisation de projet</span>
+                 <span class="tag-tech">Diagramme de Karnaugh</span>
+                <br><br>  
+                  <a href="eco.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+
+            </div>
+
+                <div class="card">
+
+              <a href="projet.pdf" target="_blank">
+                <img src="https://www.jobmania.fr/wp-content/uploads/2019/09/1280xpreparationintro.jpg"
+                alt="Infrastructure de serveurs"></a>
+
+                <span class="project-type">Projet scolaire</span>
+
+                <h3>Réalisation de mon projet professionnel</h3>
+
+                <p>
+                    Présentation de mon projet professionnel via 4 grands
+                    axes : mon image professionnelle, la mise en
+                    place de mon environnement d'apprentissage, ma veille
+                    technologique et mon environnement d'apprentissage.
+                </p>
+                   <br><br>                
+                        <a href="projet.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+
+            </div>
+            
+              
+               
+
+            </div>
+
+        </div>
+    
+    </div>
+
+
+
+    <!-- PROJETS PROFESSIONNELS -->
+
+    <div class="project-category">
+
+        <h3 class="project-category-title">
+            💼 Projets professionnels
+        </h3>
+
+        <p class="project-category-description">
+            Réalisations effectuées dans un contexte professionnel,
+            notamment lors de stages, d'expériences en entreprise
+            ou de missions informatiques.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <a href="stage1.pdf" target="_blank">
+                <img src="https://thumb.wikimedia.org/wikipedia/fr/thumb/f/f7/Logo_TotalEnergies.svg/1280px-Logo_TotalEnergies.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+                alt="Développement informatique en entreprise">
+</a>
+                <span class="project-type">Projet professionnel</span>
+
+                <h3>Développement d'un site web</h3>
+
+                <p>
+                   Dans le cadre d’un stage de six semaines réalisé au sein de TotalEnergies, j’ai participé au développement d’un site web permettant à chaque utilisateur de consulter les compétences qu’il a acquises et de suivre leur évolution.
+
+Ce projet avait pour objectif de concevoir une plateforme intuitive et accessible, répondant aux besoins des utilisateurs en matière de visualisation et de suivi de leurs compétences. Pour cela, j’ai contribué à la conception et au développement du site web en utilisant HTML, CSS et JavaScript. Ces technologies m’ont permis de structurer les différentes pages du site, de mettre en place leur apparence visuelle et de développer des fonctionnalités interactives.
+
+J’ai notamment travaillé sur l’affichage des compétences acquises par chaque utilisateur, afin de les présenter de manière claire et organisée.
+
+Cette expérience m’a permis de mettre en pratique mes connaissances en développement web, de renforcer mes compétences en HTML, CSS et JavaScript (un langage que
+je n'avais jamais expérimenté), ainsi que de découvrir les exigences et les méthodes de travail dans un environnement professionnel.
+
+À l’issue de ces six semaines, une première version fonctionnelle du site web a été réalisée, répondant aux objectifs du projet et facilitant la consultation des compétences acquises par chaque utilisateur.
+                </p>
+
+                <span class="tag-tech">HTML</span>
+                <span class="tag-tech">CSS</span>
+                <span class="tag-tech">JavaScript</span>
+                <span class="tag-tech">SQL</span>
+<br><br>
+                     <a href="projet.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Voir le projet →
+            </a>
+            </div>
+        
+
+             </div>
+
+    </div>
+
+
+</section>
+
+
+  <a href="tabs.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Consulter le tableau de synthèse →
+            </a>
+            <br><br><br>
+
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+    <h2 class="section-title">Mes <span>certifications</span></h2>
+
+  
+
+    <div class="cards">
+     
+        <!-- CERTIFICATION RGPD / CNIL -->
+
+        <div class="card certification-card">
+
+            <div class="certification-icon">🔒</div>
+
+            <h3>Certification RGPD – CNIL</h3>
+
+            <p>
+                Formation sur la protection des données personnelles,
+                les principes du RGPD, les droits des personnes
+                et les obligations liées au traitement des données.
+            </p>
+
+            <span class="tag-tech">Protection des données</span>
+
+            <div class="certification-date">
+                Organisme : CNIL<br>
+            
+            </div>
+
+            <a href="cerCNIL.pdf"
+               target="_blank"
+               rel="noopener"
+               class="certification-link">
+                Consulter le certificat →
+            </a>
+
+        </div>
+
+
+<!-- CERTIFICATION PYTHON -->
+
+<div class="card certification-card">
+
+    <div class="certification-icon">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1280px-Python-logo-notext.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+         alt="Logo Python"
+         style="width: 70px; height: auto;">
+</div>
+
+    <h3>Certification Développeur Python</h3>
+
+    <p>
+        Formation et validation des compétences en programmation Python,
+        notamment la maîtrise des bases du langage, des variables,
+        des conditions, des boucles, des fonctions et de la
+        programmation orientée objet.
+    </p>
+
+    <span class="tag-tech">Programmation Python</span>
+
+    <div class="certification-date">
+        Organisme : Sololearn<br>
+    </div>
+
+    <a href="python.pdf"
+       target="_blank"
+       rel="noopener"
+       class="certification-link">
+        Consulter le certificat →
+    </a>
+
+</div>
+
+
+
+      
+    </div>
+
+</section>
+
+
+<!-- PARCOURS -->
+
+<section id="parcours">
+
+    <h2 class="section-title">Mon <span>parcours</span></h2>
+
+    <div class="parcours-grid">
+
+        <div class="parcours-column">
+            <h3 class="parcours-heading">🎓 Parcours scolaire</h3>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-date">Sept. 2025 - auj.</span>
+                    <h3>BTS SIO - Option SLAM</h3>
+                    <p>Formation en Services Informatiques aux 
+                        Organisations, spécialisée dans le développement 
+                        de solutions logicielles et d'applications métiers.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">Sept. 2023 - Juil. 2025</span>
+                    <h3>Baccalauréat STMG</h3>
+                    <p>Baccalauréat Technologique - option Mercatique
+                        <br><br>
+                    Lycée Lakanal - Sceaux</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">Sept. 2017 - Juil. 2021</span>
+                    <h3>Diplôme National du Brevet</h3>
+                    <p>Etablissement Notre-Dame de France - Malakoff
+                       
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="parcours-column">
+            <h3 class="parcours-heading">💼 Parcours professionnel</h3>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-date">A venir</span>
+                    <h3>Stage de deuxième année de BTS SIO</h3>
+                    <p>Air Liquide</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">mai - juil. 2026</span>
+                    <h3>Stage de première année de BTS SIO</h3>
+                    <p>TotalEnergies<br>Développement d'un site web</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- VEILLE TECHNOLOGIQUE -->
+
+<section id="veille">
+
+    <h2 class="section-title">Veille <span>technologique</span></h2>
+
+    <p class="subtitle">Étude d'une solution innovante : AUXYLIUM</p>
+
+    <style>
+        #veille .veille-intro {
+            color: #a9bad0;
+            margin-bottom: 25px;
+        }
+
+        #veille .veille-block {
+            background: #111d31;
+            border: 1px solid #20354d;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        #veille .veille-block h3 {
+            color: #38bdf8;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        #veille .veille-block h4 {
+            color: #38bdf8;
+            margin: 20px 0 10px;
+            font-size: 17px;
+        }
+
+        #veille .veille-block p {
+            color: #a9bad0;
+            margin-bottom: 15px;
+        }
+
+        #veille .veille-image {
+            width: 100%;
+            max-height: 330px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0 20px;
+        }
+
+        #veille .veille-caption {
+            color: #8299b5;
+            font-size: 12px;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        #veille .veille-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        #veille .veille-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+            color: #a9bad0;
+            font-size: 14px;
+        }
+
+        #veille .veille-table th {
+            background: #17314b;
+            color: #38bdf8;
+            text-align: left;
+            padding: 14px;
+            border: 1px solid #29435f;
+        }
+
+        #veille .veille-table td {
+            padding: 14px;
+            border: 1px solid #29435f;
+            vertical-align: top;
+        }
+
+        #veille .veille-table tr:nth-child(even) {
+            background: #14243a;
+        }
+
+        #veille .veille-table a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        #veille .veille-table a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        #veille .veille-highlight {
+            background: #17314b;
+            border-left: 4px solid #38bdf8;
+            padding: 18px;
+            border-radius: 6px;
+            margin: 20px 0;
+            color: #dce8f7;
+        }
+
+        #veille .veille-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        #veille .veille-mini-card {
+            background: #14243a;
+            border: 1px solid #29435f;
+            padding: 20px;
+            border-radius: 9px;
+        }
+
+        #veille .veille-mini-card h4 {
+            color: #38bdf8;
+            margin: 0 0 10px;
+        }
+
+        #veille .veille-mini-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        #veille .veille-source-note {
+            font-size: 13px;
+            color: #8299b5;
+        }
+
+        #veille .veille-date {
+            display: inline-block;
+            background: #17314b;
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        #veille .veille-conclusion {
+            border: 1px solid #38bdf8;
+        }
+
+        @media(max-width: 600px) {
+            #veille .veille-block {
+                padding: 18px;
+            }
+
+            #veille .veille-block h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    <!-- INTRODUCTION -->
+
+    <div class="veille-block">
+
+        <span class="veille-date">Thème : Communication numérique et cybersécurité</span>
+
+        <h3>Introduction : pourquoi étudier Auxylium ?</h3>
+
+        <img class="veille-image"
+        src="https://greenspector.com/assets/img/external/blog.greenspector.com/2020/09/Auxylium-thumbnail-min.png"
+        alt="Technologies numériques et travail collaboratif">
+
+        <p>
+            Dans le domaine informatique, les technologies évoluent constamment.
+            Les smartphones, les applications mobiles et les réseaux de communication
+            occupent aujourd'hui une place importante dans le fonctionnement des
+            organisations. Cependant, dans certains métiers, disposer d'un simple
+            téléphone ne suffit pas : il faut également pouvoir communiquer rapidement,
+            échanger des informations et protéger les données transmises.
+        </p>
+
+        <p>
+            C'est dans ce contexte que j'ai choisi d'étudier <strong>Auxylium</strong>,
+            un système de communication numérique développé pour répondre aux besoins
+            opérationnels des forces armées françaises. Cette solution associe
+            notamment des équipements mobiles, des applications informatiques
+            et des moyens de communication sécurisés.
+        </p>
+
+        <p>
+            Ce sujet m'intéresse particulièrement dans le cadre de mon BTS SIO
+            option SLAM, car il permet d'aborder plusieurs domaines que j'étudie
+            pendant ma formation : le développement d'applications, la gestion
+            des données, les communications entre systèmes et la sécurité
+            informatique.
+        </p>
+
+        <div class="veille-highlight">
+            <strong>Problématique de ma veille :</strong><br>
+            Comment une solution logicielle mobile comme Auxylium peut-elle
+            améliorer la communication et le partage d'informations entre
+            plusieurs utilisateurs tout en garantissant la sécurité des données ?
+        </div>
+
+    </div>
+
+    <!-- PRESENTATION AUXYLIUM -->
+
+    <div class="veille-block">
+
+        <h3>1. Présentation du système Auxylium</h3>
+
+        <img class="veille-image"
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200"
+        alt="Communication numérique et utilisation de terminaux mobiles">
+
+        <p>
+            Auxylium est un système de communication et d'information conçu
+            pour les besoins de l'armée de Terre française. Le projet a été
+            développé avec la participation de la Direction générale de
+            l'armement (DGA) et de l'entreprise Atos.
+        </p>
+
+        <p>
+            Son développement répond à une problématique concrète :
+            permettre aux militaires présents sur le terrain de communiquer
+            efficacement avec leurs équipes et leurs responsables, même
+            lorsque les conditions de communication sont difficiles.
+        </p>
+
+        <p>
+            Le système a notamment été utilisé dans le cadre de l'opération
+            Sentinelle. Il s'appuie sur des équipements mobiles et des
+            applications permettant de transmettre des informations
+            entre les différents intervenants.
+        </p>
+
+        <p>
+            L'une des particularités d'Auxylium est son association entre
+            un smartphone et un équipement radio spécifique. Cette
+            architecture permet de profiter des fonctionnalités d'un
+            téléphone moderne tout en conservant un accès aux réseaux
+            de communication nécessaires aux missions.
+        </p>
+
+        <h4>Les principales fonctionnalités</h4>
+
+        <div class="veille-grid">
+
+            <div class="veille-mini-card">
+                <h4>Communication</h4>
+                <p>
+                    Appels, conférences audio et échanges de messages
+                    entre les utilisateurs.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Géolocalisation</h4>
+                <p>
+                    Localisation des unités et affichage des informations
+                    sur une cartographie numérique.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Partage de données</h4>
+                <p>
+                    Transmission de photographies, de documents
+                    et d'événements entre les équipes.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Sécurité</h4>
+                <p>
+                    Protection des communications et des informations
+                    échangées au sein du système.
+                </p>
+            </div>
+
+        </div>
+
+       
+
+    </div>
+
+    <!-- ARCHITECTURE TECHNIQUE -->
+
+    <div class="veille-block">
+
+        <h3>2. Fonctionnement et architecture technique</h3>
+
+        <img class="veille-image"
+        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200"
+        alt="Infrastructure informatique et systèmes de communication">
+
+        <p>
+            Le fonctionnement d'Auxylium repose sur plusieurs éléments
+            matériels et logiciels qui travaillent ensemble. Le smartphone
+            constitue l'interface utilisée par l'opérateur. Il permet
+            d'accéder aux différentes applications et aux informations
+            nécessaires à son activité.
+        </p>
+
+        <p>
+            Le téléphone est associé à un équipement radio appelé
+            <strong>Hélium</strong>, notamment par une liaison Bluetooth.
+            Cette association permet d'articuler les communications
+            issues des réseaux civils et des réseaux militaires.
+        </p>
+
+        <p>
+            Le système a été conçu pour éviter de dépendre d'un seul
+            moyen de communication. Cette organisation est particulièrement
+            intéressante lorsque la continuité des échanges est essentielle.
+        </p>
+
+        <h4>Les composants de la solution</h4>
+
+        <div class="veille-table-wrapper">
+
+            <table class="veille-table">
+
+                <thead>
+                    <tr>
+                        <th>Composant</th>
+                        <th>Rôle dans le système</th>
+                        <th>Intérêt informatique</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Smartphone Android</td>
+                        <td>Support matériel permettant d'utiliser les applications.</td>
+                        <td>Exécution d'applications mobiles et interface utilisateur.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Application mobile</td>
+                        <td>Accès aux fonctionnalités de communication et de partage.</td>
+                        <td>Traitement des données et interactions avec l'utilisateur.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Équipement Hélium</td>
+                        <td>Établissement de la liaison avec les réseaux radio.</td>
+                        <td>Communication entre équipements et gestion des connexions.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bluetooth</td>
+                        <td>Connexion entre le smartphone et l'équipement associé.</td>
+                        <td>Échange de données entre périphériques.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Réseaux de communication</td>
+                        <td>Transport des informations entre les utilisateurs.</td>
+                        <td>Transmission et sécurisation des échanges.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="veille-highlight">
+            <strong>À retenir :</strong> les sources publiques décrivent
+            les composants et les usages d'Auxylium, mais ne détaillent pas
+            l'intégralité de son architecture logicielle interne.
+            Il serait donc incorrect de lui attribuer une base de données,
+            un framework ou un langage de programmation précis sans
+            documentation technique vérifiable.
+        </div>
+
+    </div>
+
+    <!-- DEVELOPPEMENT LOGICIEL -->
+
+    <div class="veille-block">
+
+        <h3>3. Le lien avec le développement logiciel (BTS SIO SLAM)</h3>
+
+        <img class="veille-image"
+        src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200"
+        alt="Développement informatique et programmation">
+
+        <p>
+            L'étude d'Auxylium permet de comprendre comment le développement
+            logiciel peut répondre à des besoins professionnels précis.
+            Derrière une application mobile, il y a un travail de conception,
+            de programmation, de gestion des informations et de sécurisation
+            des fonctionnalités.
+        </p>
+
+        <p>
+            Dans le cadre de mon option SLAM, je retrouve plusieurs notions
+            étudiées en cours. Même si je ne développe pas directement
+            Auxylium, je peux analyser les problématiques rencontrées
+            lors de la conception d'une application de ce type.
+        </p>
+
+        <h4>Les notions informatiques mobilisées</h4>
+
+        <div class="veille-table-wrapper">
+
+            <table class="veille-table">
+
+                <thead>
+                    <tr>
+                        <th>Notion SLAM</th>
+                        <th>Application possible dans un système comme Auxylium</th>
+                        <th>Compétence travaillée en BTS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Développement mobile</td>
+                        <td>Conception d'une interface permettant d'accéder aux fonctionnalités du système.</td>
+                        <td>Programmation et ergonomie des applications.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programmation orientée objet</td>
+                        <td>Organisation du code en classes et objets représentant les différents éléments métiers.</td>
+                        <td>Structuration et maintenance du code.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bases de données</td>
+                        <td>Organisation des informations nécessaires aux utilisateurs et aux services.</td>
+                        <td>Modélisation, SQL et gestion des données.</td>
+                    </tr>
+
+                    <tr>
+                        <td>API et échanges de données</td>
+                        <td>Communication entre les différentes applications et services.</td>
+                        <td>Développement d'interfaces et échanges entre systèmes.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cybersécurité</td>
+                        <td>Protection des communications, contrôle des accès et confidentialité.</td>
+                        <td>Sécurisation des applications et des données.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tests logiciels</td>
+                        <td>Vérification du fonctionnement des fonctionnalités et de leur fiabilité.</td>
+                        <td>Tests, correction des erreurs et maintenance.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h4>Exemple concret : une application de partage d'informations</h4>
+
+        <p>
+            Pour mieux comprendre le fonctionnement d'un tel système,
+            on peut imaginer une application mobile permettant à plusieurs
+            utilisateurs autorisés de transmettre un événement.
+        </p>
+
+        <p>
+            Lorsqu'un utilisateur saisit une information, l'application
+            vérifie les données, identifie son compte, puis transmet
+            l'information au service concerné. Les autres utilisateurs
+            disposant des autorisations nécessaires peuvent ensuite
+            consulter cette information.
+        </p>
+
+        <p>
+            Dans un projet de développement classique, cette fonctionnalité
+            pourrait nécessiter une interface mobile, un traitement côté
+            serveur, une API et un système de stockage des informations.
+        </p>
+
+        <div class="veille-highlight">
+            <strong>Exemple de logique métier :</strong><br>
+            Saisie d'un événement → Vérification des informations →
+            Contrôle des droits d'accès → Transmission sécurisée →
+            Consultation par les utilisateurs autorisés.
+        </div>
+
+        <p>
+            Cette logique est directement transposable à des exercices
+            de programmation réalisés en BTS SIO SLAM, notamment
+            lorsqu'il faut concevoir une application répondant
+            à plusieurs profils d'utilisateurs.
+        </p>
+
+    </div>
+
+    <!-- CYBERSECURITE -->
+
+    <div class="veille-block">
+
+        <h3>4. La cybersécurité : un enjeu essentiel</h3>
+
+        <img class="veille-image"
+        src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200"
+        alt="Cybersécurité et protection des systèmes informatiques">
+
+        <p>
+            La sécurité informatique est l'un des aspects les plus
+            importants d'Auxylium. Les informations échangées peuvent
+            être sensibles et leur divulgation pourrait avoir des
+            conséquences importantes sur le déroulement d'une mission.
+        </p>
+
+        <p>
+            Il est donc nécessaire de protéger les communications,
+            de limiter l'accès aux utilisateurs autorisés et de
+            garantir que les informations ne soient pas modifiées
+            ou récupérées par des personnes non habilitées.
+        </p>
+
+        <h4>Les principaux enjeux de sécurité</h4>
+
+        <div class="veille-table-wrapper">
+
+            <table class="veille-table">
+
+                <thead>
+                    <tr>
+                        <th>Enjeu</th>
+                        <th>Explication</th>
+                        <th>Mesure de protection envisageable</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Confidentialité</td>
+                        <td>Empêcher les personnes non autorisées de consulter les informations.</td>
+                        <td>Chiffrement des communications et gestion des accès.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Intégrité</td>
+                        <td>Éviter la modification non autorisée des données.</td>
+                        <td>Contrôles d'intégrité et mécanismes d'authentification.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Disponibilité</td>
+                        <td>Permettre aux utilisateurs d'accéder aux services nécessaires.</td>
+                        <td>Redondance des moyens de communication et supervision.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Authentification</td>
+                        <td>Vérifier l'identité des utilisateurs.</td>
+                        <td>Gestion sécurisée des comptes et des identifiants.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Traçabilité</td>
+                        <td>Conserver des informations sur les actions effectuées.</td>
+                        <td>Journalisation des événements et suivi des accès.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p>
+            Ces principes correspondent notamment aux trois objectifs
+            fondamentaux de la sécurité informatique : la confidentialité,
+            l'intégrité et la disponibilité.
+        </p>
+
+        <p>
+            Dans le cadre du BTS SIO, ces notions sont importantes
+            pour apprendre à concevoir des applications fiables.
+            Un logiciel ne doit pas seulement fonctionner correctement :
+            il doit également protéger les données qu'il manipule.
+        </p>
+
+    </div>
+
+    <!-- EVOLUTIONS TECHNOLOGIQUES -->
+
+    <div class="veille-block">
+
+        <h3>5. Les évolutions technologiques et les perspectives</h3>
+
+        <img class="veille-image"
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200"
+        alt="Innovation technologique et équipements connectés">
+
+        <p>
+            Auxylium illustre une évolution importante de l'informatique :
+            l'utilisation de solutions mobiles pour faciliter les échanges
+            d'informations sur le terrain.
+        </p>
+
+        <p>
+            Les documents publiés autour du projet évoquent également
+            l'interconnexion avec différents équipements et objets
+            connectés. Des évolutions portant sur la cartographie,
+            les données géographiques et la gestion de drones ont
+            notamment été présentées dans les publications consacrées
+            au projet.
+        </p>
+
+        <h4>Les technologies qui présentent un intérêt pour ce type de solution</h4>
+
+        <div class="veille-grid">
+
+            <div class="veille-mini-card">
+                <h4>Objets connectés (IoT)</h4>
+                <p>
+                    Permettent de récupérer des informations issues
+                    de différents capteurs et équipements.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Géolocalisation</h4>
+                <p>
+                    Facilite la visualisation des positions et
+                    l'exploitation des données géographiques.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Réseaux mobiles</h4>
+                <p>
+                    Améliorent les possibilités de communication
+                    et de transmission des informations.
+                </p>
+            </div>
+
+            <div class="veille-mini-card">
+                <h4>Intelligence artificielle</h4>
+                <p>
+                    Pourrait apporter des outils d'analyse et
+                    d'aide à la décision, sous réserve d'une
+                    validation humaine et opérationnelle.
+                </p>
+            </div>
+
+        </div>
+
+        <p>
+            Ces technologies représentent des pistes d'évolution
+            intéressantes pour les systèmes de communication
+            professionnels. Elles ne doivent toutefois pas être
+            confondues avec des fonctionnalités dont la présence
+            dans Auxylium serait systématiquement démontrée.
+        </p>
+
+        <h4>Pourquoi ces évolutions sont-elles intéressantes ?</h4>
+
+        <p>
+            L'interconnexion de plusieurs équipements permet de centraliser
+            davantage d'informations et de faciliter leur exploitation.
+            Pour un développeur, cela implique de réfléchir à la manière
+            dont les données sont récupérées, organisées, transmises
+            et présentées aux utilisateurs.
+        </p>
+
+        <p>
+            Il faut également tenir compte de la sécurité, des performances
+            et de la compatibilité entre les différents systèmes.
+            Ce sont des problématiques que l'on retrouve régulièrement
+            dans le développement d'applications professionnelles.
+        </p>
+
+    </div>
+
+    <!-- ANALYSE PERSONNELLE -->
+
+    <div class="veille-block">
+
+        <h3>6. Mon analyse personnelle et les apports de cette veille</h3>
+
+        <p>
+            Cette recherche sur Auxylium m'a permis de découvrir
+            un exemple concret d'utilisation du développement logiciel
+            dans un environnement où la fiabilité et la sécurité
+            sont particulièrement importantes.
+        </p>
+
+        <p>
+            Avant de m'intéresser à ce sujet, j'associais principalement
+            le développement d'applications à la création de sites web
+            ou de logiciels utilisés dans un cadre classique.
+            L'étude d'Auxylium m'a permis de comprendre qu'une application
+            peut également être au cœur d'un système de communication
+            utilisé sur le terrain.
+        </p>
+
+        <p>
+            J'ai particulièrement retenu l'importance de la communication
+            entre plusieurs équipements, de la gestion des informations
+            et de la protection des données. Ces éléments montrent
+            qu'un développeur doit réfléchir au fonctionnement global
+            de son application et pas uniquement à son apparence.
+        </p>
+
+        <p>
+            Cette veille m'a aussi permis de faire le rapprochement
+            avec plusieurs compétences du BTS SIO SLAM, notamment
+            la programmation, les bases de données, la conception
+            d'applications et la cybersécurité.
+        </p>
+
+        <p>
+            Pour la suite de ma formation, je souhaite continuer
+            à suivre les évolutions du développement mobile,
+            des API et de la sécurité informatique. Ce sont
+            des domaines qui prennent une place importante
+            dans la conception des logiciels modernes.
+        </p>
+
+    </div>
+
+    <!-- CONCLUSION -->
+
+    <div class="veille-block veille-conclusion">
+
+        <h3>7. Conclusion</h3>
+
+        <p>
+            Auxylium représente un exemple intéressant de transformation
+            numérique appliquée à un besoin opérationnel réel.
+            En associant des équipements mobiles, des applications
+            et des moyens de communication sécurisés, ce système
+            montre comment l'informatique peut améliorer la circulation
+            de l'information et la coordination entre plusieurs utilisateurs.
+        </p>
+
+        <p>
+            Cette étude m'a permis de mieux comprendre les enjeux
+            liés au développement d'applications professionnelles.
+            Elle confirme également que les compétences du BTS SIO SLAM
+            ne se limitent pas à la programmation : elles concernent
+            aussi la conception, la gestion des données, la sécurité
+            et la maintenance des solutions informatiques.
+        </p>
+
+        <div class="veille-highlight">
+            <strong>Bilan :</strong><br>
+            Auxylium est un sujet particulièrement intéressant
+            pour comprendre le lien entre développement logiciel,
+            mobilité, communication et cybersécurité.
+        </div>
+
+    </div>
+
+    <!-- SOURCES DOCUMENTAIRES -->
+
+    <div class="veille-block">
+
+        <h3>8. Sources et documentation consultées</h3>
+
+        <p>
+            Pour réaliser cette veille, je me suis appuyé sur plusieurs
+            publications institutionnelles et articles spécialisés.
+            J'ai privilégié les documents permettant de comprendre
+            le fonctionnement du système, son origine et ses applications.
+        </p>
+
+        <p>
+            Ces ressources peuvent également être consultées pour
+            approfondir le sujet et actualiser les informations
+            relatives aux systèmes de communication sécurisés.
+        </p>
+
+        <div class="veille-table-wrapper">
+
+            <table class="veille-table">
+
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Contenu et intérêt pour la veille</th>
+                        <th>Lien de consultation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>Assemblée nationale</strong></td>
+                        <td>
+                            Document institutionnel présentant le système
+                            Auxylium, son fonctionnement, son architecture
+                            associant smartphone et équipement radio.
+                        </td>
+                        <td>
+                            <a href="https://www.assemblee-nationale.fr/dyn/docs/AVISANR5L15B1830.raw"
+                            target="_blank" rel="noopener">
+                                Consulter le document →
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Atos</strong></td>
+                        <td>
+                            Présentation officielle du projet et de son
+                            utilisation dans le cadre de l'opération
+                            Sentinelle.
+                        </td>
+                        <td>
+                            <a href="https://www.globenewswire.com/news-release/2017/04/20/962628/0/fr/atos-et-le-minist%C3%A8re-de-la-d%C3%A9fense-au-coeur-de-l-op%C3%A9ration-sentinelle-avec-auxylium.html"
+                            target="_blank" rel="noopener">
+                                Consulter la publication →
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Le Monde Informatique</strong></td>
+                        <td>
+                            Article consacré à l'expérimentation d'Auxylium
+                            à Marseille et à son adaptation aux besoins
+                            de la sécurité civile.
+                        </td>
+                        <td>
+                            <a href="https://www.lemondeinformatique.fr/actualites/lire-atos-teste-sa-solution-de-communication-securisee-auxylium-a-marseille-70061.html"
+                            target="_blank" rel="noopener">
+                                Lire l'article →
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>IRSEM</strong></td>
+                        <td>
+                            Publication spécialisée présentant Auxylium
+                            et les fonctionnalités numériques destinées
+                            aux forces sur le terrain.
+                        </td>
+                        <td>
+                            <a href="https://www.irsem.fr/data/files/irsem/documents/document/file/581/fantassins35.pdf"
+                            target="_blank" rel="noopener">
+                                Consulter le document →
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Assemblée nationale – Rapport d'information</strong></td>
+                        <td>
+                            Informations sur l'origine du projet,
+                            son développement et les démarches
+                            d'innovation liées à Auxylium.
+                        </td>
+                        <td>
+                            <a href="https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L15B0996.html"
+                            target="_blank" rel="noopener">
+                                Consulter le rapport →
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>INVISIO</strong></td>
+                        <td>
+                            Présentation d'une solution d'équipement
+                            audio et de communication associée
+                            au smartphone militaire Auxylium.
+                        </td>
+                        <td>
+                            <a href="https://invisio.com/who-we-serve/french-army/"
+                            target="_blank" rel="noopener">
+                                Consulter la présentation →
+                            </a>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+      
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Me <span>contacter</span></h2>
+
+    <p>Adresse électronique : michaelcholous@gmail.com</p>
+    <a href="https://www.linkedin.com/in/michaël-cholous-92386a266/">
+        <img width="100" src="https://solnum.b-cdn.net/wp-content/uploads/2015/01/linkedin-1424358279.png">
+    </a>
+    <a href="https://github.com/MichaelCholous">
+        <img width="175" src="https://dessein-tech.com/uploads/default/2827ddafa45d9aad3c54f4ff581d046699e015fa">
+    </a>
+
+
+
+</section>
+
+<!-- MENTIONS LEGALES -->
+
+<section id="mentions-legales">
+
+    <h2 class="section-title">Mentions <span>légales</span></h2>
+
+    
+    <div class="about-content">
+
+        <h3>1. Éditeur du site</h3>
+
+        <p>
+            Nom : Michaël CHOLOUS<br>
+            Statut : Etudiant en BTS SIO SLAM<br>
+            Contact : michaelcholous@gmail.com
+        </p>
+
+        <h3>2. Directeur de publication</h3>
+
+        <p>
+            Directeur de publication : Michaël CHOLOUS
+        </p>
+
+        <h3>3. Hébergement</h3>
+
+        <p>
+            Nom de l'hébergeur : GitHub<br>
+            Adresse : 37 Quai du Président Roosevelt, 92130 Issy-les-Moulineaux (Hauts-de-Seine)<br>
+            Site internet : <a href=" https://www.portfolio-michael-cholous.fr"> https://www.portfolio-michael-cholous.fr</a>
+        </p>
+
+        <h3>4. Propriété intellectuelle</h3>
+
+        <p>
+            Les contenus originaux de ce portfolio, notamment
+            les textes et les réalisations personnelles,
+            sont protégés par le droit de la propriété intellectuelle.
+        </p>
+
+        <p>
+            Les éléments appartenant à des tiers restent
+            la propriété de leurs auteurs respectifs.
+            Leur utilisation est soumise aux conditions
+            et licences applicables.
+        </p>
+
+        <h3>5. Données personnelles</h3>
+
+        <p>
+            Le site ne propose pas de formulaire de collecte
+            de données personnelles.
+        </p>
+
+        <p>
+            Lorsqu'un visiteur utilise le lien de contact,
+            son logiciel de messagerie est ouvert.
+            Les données communiquées par courrier électronique
+            sont utilisées pour répondre à sa demande.
+        </p>
+
+        <p>
+            Pour toute question relative aux données personnelles,
+            l'éditeur peut être contacté à l'adresse indiquée
+            dans la rubrique Contact.
+        </p>
+
+        <h3>6. Cookies</h3>
+
+        <p>
+            Le site ne dépose pas volontairement de cookies
+            publicitaires ou de mesure d'audience.
+            Les éventuels services tiers ajoutés ultérieurement
+            devront être vérifiés au regard de la réglementation
+            applicable.
+        </p>
+
+        <h3>7. Responsabilité</h3>
+
+        <p>
+            L'éditeur s'efforce de proposer des informations
+            exactes et actualisées. Il ne garantit toutefois
+            pas l'absence d'erreurs ou d'omissions.
+        </p>
+
+        <h3>8. Crédits photographiques</h3>
+
+        <p>
+            Les illustrations externes utilisées sur ce portfolio
+            sont notamment chargées depuis Unsplash.
+            Leur utilisation est soumise aux conditions
+            de licence de la plateforme et aux droits
+            des auteurs concernés.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PIED DE PAGE -->
+
+<footer>
+
+    <p>© 2026 - Portfolio BTS SIO SLAM</p>
+
+    <p>Site réalisé en HTML et CSS.</p>
+
+    <p>
+        <a href="#accueil">Accueil</a>
+        |
+        <a href="#contact">Contact</a>
+        |
+        <a href="#mentions-legales">Mentions légales</a>
+    </p>
+
+</footer>
+
+</body>
+</html>
